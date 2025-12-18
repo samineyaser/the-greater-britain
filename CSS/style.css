@@ -1,0 +1,297 @@
+/* =========================================================
+   A GREATER BRITAIN — Landing Page
+   File: CSS/style.css
+
+   Notes:
+   - Title uses Georgia (per your typography: 68px desktop)
+   - Body / UI uses DM Sans (per your typography: 16px, 600)
+   - This file = core styles. See responsive.css for breakpoints.
+   ========================================================= */
+
+:root{
+  --gb-navy: #0b132c;
+  --gb-navy-2: #121a33;
+  --gb-ink: #1b1f2a;
+  --gb-muted: #6e7685;
+  --gb-card: #eef0f2;
+  --gb-card-border: rgba(20, 28, 50, 0.08);
+  --gb-divider: rgba(20, 28, 50, 0.12);
+  --gb-bg: #f6f7f9;
+}
+
+html, body { height: 100%; }
+
+body{
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--gb-bg);
+  color: var(--gb-ink);
+}
+
+/* Topbar */
+.gb-topbar__link{
+  font-size: 14px;
+  color: rgba(27,31,42,0.6);
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+.gb-topbar__link:hover{ color: rgba(27,31,42,0.85); }
+.gb-topbar__link--brand{
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Hero */
+.gb-hero{
+  position: relative;
+  padding: 8px 0 56px;
+  overflow: hidden;
+}
+
+/* soft glow behind content (like your mock) */
+.gb-hero::before{
+  content: "";
+  /* position: absolute;
+  inset: -40% -10% -10% -10%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.08) 18%, rgba(0,0,0,0.0) 55%); */
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gb-hero > .container-xxl{
+  position: relative;
+  z-index: 1;
+}
+
+/* Title typography (Georgia 68px / letter spacing 1.24px) */
+.gb-title{
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 68px;
+  line-height: 68.46px;
+  letter-spacing: 1.24px;
+  text-align: center;
+  color: var(--gb-navy-2);
+  margin-top: 8px;
+}
+
+/* Subtitle typography (DM Sans 16px / 600 / 24px) */
+.gb-subtitle{
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: rgba(27,31,42,0.55);
+  max-width: 920px;
+}
+
+/* Center book */
+.gb-book-wrap{
+  position: relative;
+  width: min(560px, 100%);
+  margin-top: 12px;
+  filter: drop-shadow(0 22px 40px rgb(190, 195, 227));
+}
+
+.gb-book{
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  transform: translateZ(0);
+}
+
+/* extra soft shadow under book */
+.gb-book__glow{
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.0) 55%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Foreword copy */
+.gb-foreword{
+  color: var(--gb-navy-2);
+}
+.gb-foreword__meta{
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Quote cards */
+.gb-card-list{
+  display: grid;
+  gap: 18px;
+}
+
+.gb-quote-card{
+  background: var(--gb-card);
+  border: 1px solid var(--gb-card-border);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+}
+
+.gb-quote-card__quote{
+  margin: 0;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
+  color: rgba(27,31,42,0.75);
+}
+
+.gb-quote-card__divider{
+  border: 0;
+  border-top: 1px solid var(--gb-divider);
+  margin: 14px 0 12px;
+}
+
+.gb-quote-card__name{
+  margin: 0;
+  font-weight: 700;
+  color: var(--gb-ink);
+}
+
+.gb-quote-card__meta{
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(27,31,42,0.55);
+}
+
+/* CTA buttons */
+.gb-cta{
+  margin-top: 26px;
+}
+
+.gb-btn {
+    height: 64px;
+    border-radius: 18px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    line-height: 24px;
+}
+
+.gb-btn--primary{
+  background: var(--gb-navy);
+  color: #fff;
+  border: 2px solid var(--gb-navy);
+}
+
+.gb-btn--primary:hover{
+  background: #0a1128;
+  border-color: #0a1128;
+  color: #fff;
+}
+
+.gb-btn__icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.gb-btn--outline{
+  background: transparent;
+  border: 2px solid var(--gb-navy);
+  color: var(--gb-navy);
+}
+
+.gb-btn--outline:hover{
+  background: rgba(11,19,44,0.06);
+  color: var(--gb-navy);
+  border-color: var(--gb-navy);
+}
+
+/* Order button (center) */
+/* Order button – matches your design */
+.gb-btn--order{
+  background: linear-gradient(180deg, #3f4f63 0%, #2f3d4f 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: #fff;
+  border-radius: 20px;
+  height: 64px;
+  box-shadow: 0 18px 30px rgba(0,0,0,0.18);
+  padding: 0 22px;
+}
+
+.gb-btn--order:hover{
+  background: linear-gradient(180deg, #46586e 0%, #344559 100%);
+  color: #fff;
+}
+
+.gb-order-inner{
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Left publisher block */
+.gb-publisher{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gb-publisher-mark{
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  color: #d2a23b; /* gold */
+  letter-spacing: 0.2px;
+}
+
+.gb-publisher-name{
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 10px;
+  line-height: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+/* Middle divider */
+.gb-order-divider{
+  width: 1px;
+  height: 26px;
+  background: rgba(255,255,255,0.35);
+}
+
+/* Right CTA */
+.gb-order-cta{
+  font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.white{
+  color: #fff;
+}
+
+/* Helpful focus rings for debugging accessibility */
+a:focus-visible, button:focus-visible{
+  outline: 3px solid rgba(11,19,44,0.35);
+  outline-offset: 3px;
+}

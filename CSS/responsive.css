@@ -1,0 +1,70 @@
+/* =========================================================
+   Responsive tweaks
+   File: CSS/responsive.css
+   ========================================================= */
+   /* Tablet + typical 14" laptops (e.g., 1366px wide): use 90% page width */
+
+
+
+@media (min-width: 768px) and (max-width: 1399.98px) {
+  .container-xxl {
+    max-width: 90vw !important;
+  }
+}
+
+
+/* Figma typography includes Georgia 40px / line-height 50px. */
+
+  @media (max-width: 991.98px){
+  .gb-title{
+    font-size: 40px;
+    line-height: 50px;
+    letter-spacing: 1.24px;
+    margin-top: 12px;
+  }
+
+  .gb-subtitle{
+    max-width: 560px;
+    padding-inline: 6px;
+  }
+
+  .gb-book-wrap{
+    width: min(420px, 92%);
+    margin-top: 8px;
+  }
+
+  .gb-btn{
+    height: 60px;
+    border-radius: 16px;
+  }
+}
+
+/* Mobile: make CTAs feel like the mock (big, full-width) */
+  @media (max-width: 575.98px){
+  .gb-hero{
+    padding-bottom: 40px;
+  }
+
+  .gb-subtitle{
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .gb-card-list{
+    gap: 14px;
+  }
+
+  .gb-quote-card{
+    border-radius: 12px;
+    padding: 16px;
+  }
+}
+
+
+/* Mobile: use 90% page width */
+@media (max-width: 767.98px) {
+  .container-xxl {
+    max-width: 95vw !important;
+  }
+}
+
